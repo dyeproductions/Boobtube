@@ -14,7 +14,7 @@ An open-source, adults-only (18+) video site starter — like YouTube, but for g
 - `roku/` — Roku SceneGraph channel skeleton
   - `manifest`, `source/main.brs`, `components/MainScene.xml` + `.brs`
   - Age-gate screen first, then a video list placeholder
-  - `boobtube-roku.zip` — sideload-ready package (manifest at zip root)
+  - Note: the sideload-ready `boobtube-roku.zip` and the Roku artwork PNGs are not in this GitHub repo yet (binary files); they are in the local package. Add the `images/` PNGs referenced by `roku/manifest` and zip the contents of `roku/` (manifest at zip root) to build the sideload package from a clone.
 - `LICENSE` — MIT
 
 ## Run the web version
@@ -29,7 +29,7 @@ python3 -m http.server 8000
 
 1. On your Roku: Home x3, Up x2, Right, Left, Right, Left, Right → enable developer mode, set a dev password.
 2. Browse to `http://<your-roku-ip>` and log in as `rokudev`.
-3. Upload `boobtube-roku.zip` and install.
+3. Upload the `boobtube-roku.zip` you built (see note above — it is not in this repo yet) and install.
 
 ## Publishing — read this first
 
