@@ -4,16 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BoobTube — Adults Only 18+</title>
-<meta name="theme-color" content="#0f0f0f">
-<meta name="description" content="BoobTube is an adults-only video site. 18+ only.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <style>
-  :root{--bg:#0f0f0f;--panel:#1a1a1a;--text:#f1f1f1;--muted:#aaa;--accent:#ff2e63}
+  :root{--bg:#0f0f0f;--panel:#1a1a1a;--text:#f1f1f1;--muted:#aaa;--accent:#2e9bff}
   *{box-sizing:border-box} body{margin:0;font-family:system-ui,Arial,sans-serif;background:var(--bg);color:var(--text)}
-  header{display:flex;gap:16px;align-items:center;padding:12px 20px;background:var(--panel);position:sticky;top:0}
+  header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px;max-width:100vw;overflow:hidden;background:var(--panel);position:sticky;top:0}
   .logo{font-size:24px;font-weight:800}.logo span{color:var(--accent)}
-  input,select,button{padding:10px 14px;border-radius:20px;border:1px solid #333;background:#222;color:var(--text)}
+  input,select,button{padding:10px 12px;min-width:0;max-width:100%;border-radius:20px;border:1px solid #333;background:#222;color:var(--text)}
   button{background:var(--accent);border:0;cursor:pointer;font-weight:700}
   .chips{display:flex;gap:8px;padding:12px 20px;flex-wrap:wrap}.chip{background:#272727;padding:6px 14px;border-radius:16px;cursor:pointer}
   .chip.on{background:var(--text);color:#000}
@@ -21,7 +17,7 @@
   .card{cursor:pointer}.thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#3a0ca3,#ff2e63);border-radius:12px;display:grid;place-items:center;font-size:40px}
   .card h3{margin:10px 0 4px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
   #gate{position:fixed;inset:0;background:rgba(0,0,0,.96);display:grid;place-items:center;z-index:10;text-align:center;padding:20px}
-  #gate .box{max-width:480px}.badge{display:inline-block;border:3px solid var(--accent);color:var(--accent);border-radius:50%;width:84px;height:84px;line-height:78px;font-size:28px;font-weight:800}
+  #gate .box{max-width:min(480px,92vw)} #gate p{overflow-wrap:break-word}.badge{display:inline-block;border:3px solid var(--accent);color:var(--accent);border-radius:50%;width:84px;height:84px;line-height:78px;font-size:28px;font-weight:800}
   .row{display:flex;gap:12px;justify-content:center;margin-top:20px}.ghost{background:#333}
   #watch{display:none;padding:20px;max-width:1000px;margin:auto} video,iframe{width:100%;aspect-ratio:16/9;background:#000;border:0;border-radius:12px}
   form.upload{display:grid;gap:10px;max-width:560px;margin:20px}
@@ -37,7 +33,6 @@
 
 <header><div class="logo">Boob<span>Tube</span></div>
   <input id="q" placeholder="Search" style="flex:1">
-  <button id="install" class="ghost" hidden>Install app</button>
   <button onclick="document.getElementById('upload').scrollIntoView()">+ Upload</button>
   <button class="ghost" onclick="sessionStorage.removeItem('bt18');location.reload()">Lock 18+</button>
 </header>
@@ -61,7 +56,7 @@ const $=s=>document.querySelector(s);
 if(sessionStorage.getItem('bt18')) $('#gate').style.display='none';
 $('#enter').onclick=()=>{sessionStorage.setItem('bt18','1');$('#gate').style.display='none'};
 
-let videos=JSON.parse(localStorage.getItem('btVideos')||'[]');
+const seed=[{title:'BoobTube Pirate Launch',url:'videos/pirate-launch-web.mp4',cat:'Comedy'},{title:'BoobTube Pentagram Promo',url:'videos/boobtube-pentagram-promo-web.mp4',cat:'Other'}];let videos=[...seed,...JSON.parse(localStorage.getItem('btVideos')||'[]')];
 let cat='All';
 const cats=['All','Comedy','Music','Talk','Other'];
 function renderChips(){$('#chips').innerHTML=cats.map(c=>`<div class="chip ${c===cat?'on':''}" onclick="cat='${c}';render()">${c}</div>`).join('')}
@@ -86,17 +81,6 @@ $('#q').oninput=render;
 $('#upload').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
   videos.unshift({title:f.get('title'),url:f.get('url'),cat:f.get('cat')});
   localStorage.setItem('btVideos',JSON.stringify(videos));e.target.reset();render();};
-let installPrompt;
-window.addEventListener('beforeinstallprompt',e=>{
-  e.preventDefault();installPrompt=e;$('#install').hidden=false;
-});
-$('#install').onclick=async()=>{
-  if(!installPrompt)return;
-  await installPrompt.prompt();
-  installPrompt=null;$('#install').hidden=true;
-};
-window.addEventListener('appinstalled',()=>{$('#install').hidden=true;installPrompt=null;});
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
 render();
 </script>
 </body>
