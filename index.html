@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BoobTube — Adults Only 18+</title>
+<meta name="theme-color" content="#0f0f0f">
+<meta name="description" content="BoobTube is an adults-only video site. 18+ only.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <style>
   :root{--bg:#0f0f0f;--panel:#1a1a1a;--text:#f1f1f1;--muted:#aaa;--accent:#ff2e63}
   *{box-sizing:border-box} body{margin:0;font-family:system-ui,Arial,sans-serif;background:var(--bg);color:var(--text)}
@@ -33,6 +37,7 @@
 
 <header><div class="logo">Boob<span>Tube</span></div>
   <input id="q" placeholder="Search" style="flex:1">
+  <button id="install" class="ghost" hidden>Install app</button>
   <button onclick="document.getElementById('upload').scrollIntoView()">+ Upload</button>
   <button class="ghost" onclick="sessionStorage.removeItem('bt18');location.reload()">Lock 18+</button>
 </header>
@@ -81,6 +86,17 @@ $('#q').oninput=render;
 $('#upload').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
   videos.unshift({title:f.get('title'),url:f.get('url'),cat:f.get('cat')});
   localStorage.setItem('btVideos',JSON.stringify(videos));e.target.reset();render();};
+let installPrompt;
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();installPrompt=e;$('#install').hidden=false;
+});
+$('#install').onclick=async()=>{
+  if(!installPrompt)return;
+  await installPrompt.prompt();
+  installPrompt=null;$('#install').hidden=true;
+};
+window.addEventListener('appinstalled',()=>{$('#install').hidden=true;installPrompt=null;});
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
 render();
 </script>
 </body>

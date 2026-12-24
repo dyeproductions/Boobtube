@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "BoobTube — Adults Only",
+  "short_name": "BoobTube",
+  "description": "An adults-only video site. 18+ only.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f0f0f",
+  "theme_color": "#0f0f0f",
+  "categories": ["entertainment", "video"],
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
