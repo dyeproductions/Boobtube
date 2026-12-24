@@ -56,7 +56,7 @@ const $=s=>document.querySelector(s);
 if(sessionStorage.getItem('bt18')) $('#gate').style.display='none';
 $('#enter').onclick=()=>{sessionStorage.setItem('bt18','1');$('#gate').style.display='none'};
 
-const seed=[{title:'BoobTube Pirate Launch',url:'videos/pirate-launch-web.mp4',cat:'Comedy'},{title:'BoobTube Pentagram Promo',url:'videos/boobtube-pentagram-promo-web.mp4',cat:'Other'}];let videos=[...seed,...JSON.parse(localStorage.getItem('btVideos')||'[]')];
+const seed=[{title:'The Why Files: Ghost Hunting, Bigfoot, and Déjà Vu | Joe Scott',url:'https://www.youtube.com/watch?v=ViK4pgFBFcE',cat:'Talk'},{title:'The Why Files: The Battle History Forgot — Rome vs. a Dragon',url:'https://www.youtube.com/watch?v=Ry9ABV9qFQk',cat:'Talk'},{title:'BoobTube Pirate Launch',url:'videos/pirate-launch-web.mp4',cat:'Comedy'},{title:'BoobTube Pentagram Promo',url:'videos/boobtube-pentagram-promo-web.mp4',cat:'Other'}];let videos=[...seed,...JSON.parse(localStorage.getItem('btVideos')||'[]')];
 let cat='All';
 const cats=['All','Comedy','Music','Talk','Other'];
 function renderChips(){$('#chips').innerHTML=cats.map(c=>`<div class="chip ${c===cat?'on':''}" onclick="cat='${c}';render()">${c}</div>`).join('')}
